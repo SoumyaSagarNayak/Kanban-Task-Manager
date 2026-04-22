@@ -1,4 +1,4 @@
-# FlowPilot | Kanban Task Manager
+# Kanban Task Manager
 
 A modern, responsive, and production-ready Kanban Task Manager built with Vanilla HTML5, CSS3, and JavaScript (ES6+).
 
