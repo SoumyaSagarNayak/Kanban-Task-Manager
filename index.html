@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Task Manager</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="light-mode">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-layer-group"></i>
+                <span>Kanban Task Manager</span>
+            </div>
+
+            <div class="nav-search">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search tasks...">
+            </div>
+
+            <div class="nav-actions">
+                <div class="filter-dropdown">
+                    <select id="priorityFilter">
+                        <option value="all">All Priorities</option>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <button id="themeToggle" class="btn-icon">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button id="addTaskBtn" class="btn-primary">
+                    <i class="fas fa-plus"></i> New Task
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Board -->
+    <main class="board-container">
+        <div class="board" id="board">
+            <!-- Columns -->
+            <div class="column" data-status="backlog" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <div class="column-header">
+                    <h3>Backlog</h3>
+                    <span class="task-count" id="count-backlog">0</span>
+                </div>
+                <div class="task-list" id="backlog"></div>
+                <button class="add-inline-btn" onclick="openModal('backlog')">
+                    <i class="fas fa-plus"></i> Add a card
+                </button>
+            </div>
+
+            <div class="column" data-status="todo" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <div class="column-header">
+                    <h3>To Do</h3>
+                    <span class="task-count" id="count-todo">0</span>
+                </div>
+                <div class="task-list" id="todo"></div>
+                <button class="add-inline-btn" onclick="openModal('todo')">
+                    <i class="fas fa-plus"></i> Add a card
+                </button>
+            </div>
+
+            <div class="column" data-status="in-progress" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <div class="column-header">
+                    <h3>In Progress</h3>
+                    <span class="task-count" id="count-in-progress">0</span>
+                </div>
+                <div class="task-list" id="in-progress"></div>
+                <button class="add-inline-btn" onclick="openModal('in-progress')">
+                    <i class="fas fa-plus"></i> Add a card
+                </button>
+            </div>
+
+            <div class="column" data-status="review" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <div class="column-header">
+                    <h3>Review</h3>
+                    <span class="task-count" id="count-review">0</span>
+                </div>
+                <div class="task-list" id="review"></div>
+                <button class="add-inline-btn" onclick="openModal('review')">
+                    <i class="fas fa-plus"></i> Add a card
+                </button>
+            </div>
+
+            <div class="column" data-status="done" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <div class="column-header">
+                    <h3>Done</h3>
+                    <span class="task-count" id="count-done">0</span>
+                </div>
+                <div class="task-list" id="done"></div>
+                <button class="add-inline-btn" onclick="openModal('done')">
+                    <i class="fas fa-plus"></i> Add a card
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Task</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form id="taskForm">
+                <input type="hidden" id="taskId">
+
+                <div class="form-group">
+                    <label for="title">Title</label>
+                    <input type="text" id="title" required placeholder="What needs to be done?">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="3" placeholder="Add more details..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskStatusInput">Status</label>
+                        <select id="taskStatusInput">
+                            <option value="backlog">Backlog</option>
+                            <option value="todo">To Do</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="review">Review</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dueDate">Due Date</label>
+                    <input type="date" id="dueDate">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn-primary" id="saveTaskBtn">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
