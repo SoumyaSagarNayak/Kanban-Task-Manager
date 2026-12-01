@@ -1,4 +1,4 @@
-# FlowPilot | Kanban Task Manager
+# Kanban Task Manager
 
 A classy, minimalist, and responsive Kanban Task Manager built with **React 19** (native ES Modules + `htm`), **Lucide Icons**, and a zero-dependency **Node.js** local server.
 
