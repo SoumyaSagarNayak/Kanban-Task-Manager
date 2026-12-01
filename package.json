@@ -1,0 +1,11 @@
+{
+  "name": "flowpilot-kanban",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FlowPilot — Minimalist, responsive React Kanban Task Manager",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}
